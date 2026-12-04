@@ -109,6 +109,50 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-seri
 .auth-link{color:#97131a!important;text-shadow:0 1px 1px rgba(255,255,255,.35)!important}
 .auth-message{background:rgba(255,240,233,.96);color:#963b20}
 .auth-recovery{background:rgba(255,250,235,.96);color:#714d14}
+/* App interior theme: clean red and white palette; login artwork/form untouched */
+:root{
+ --green:#b5122b;--green2:#d7193f;--lime:#ffe3e8;
+ --bg:#fff7f8;--ink:#302126;--muted:#78666b;--line:#f0d9de;
+ --red:#b5122b;--amber:#b7791f;--navy:#8f1028;--orange:#d7193f;
+}
+body:not(.auth-screen){background:linear-gradient(180deg,#fff0f2 0,#fffafa 360px,#fff7f8 100%);color:#302126}
+.top{background:linear-gradient(120deg,#920d25 0%,#bd1230 62%,#e32645 100%);box-shadow:0 12px 28px #8f102826}
+.top .mark{background:#fff;color:#b5122b}
+.top p,.top .sub{color:#ffe8ec}
+.nav{background:#ffffffed;border-color:#f0d9de;box-shadow:0 7px 20px #8f10280d}
+.nav button{color:#a3122b}
+.nav button.active{background:linear-gradient(135deg,#a70f2a,#dc1c40);border-color:#b5122b;color:#fff;box-shadow:0 5px 12px #b5122b30}
+.card,.panel{border-color:#f0d9de;box-shadow:0 7px 22px #8f10280b}
+.metric{background:linear-gradient(145deg,#fff,#fff5f6)}
+.metric strong{color:#b5122b}
+.metric:after{background:#f9dce280}
+.section-title:before{background:#d7193f!important}
+.btn.primary,.primary{background:linear-gradient(135deg,#a70f2a,#dc1c40);color:#fff;box-shadow:0 5px 12px #b5122b24}
+.btn.secondary,.secondary{background:#fde9ed;color:#a3122b}
+.btn.danger,.danger{background:#fff0f2;color:#a3122b}
+.field input,.field select,.field textarea{border-color:#e5c5cc;background:#fff;outline-color:#c8102e}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#c8102e;box-shadow:0 0 0 3px #c8102e18}
+.check{background:#fff5f6;border:1px solid #f3e0e4}
+.check input{accent-color:#c8102e}
+.pill{background:#fde9ed;color:#a3122b}
+.pill.open{background:#fff2db;color:#925d12}
+.pill.done{background:#fce7ec;color:#a3122b}
+.pill.high{background:#ffe5e8;color:#a3122b}
+.note{background:#fff8e8;border-color:#f1dfb7}
+.ppe-row{background:#fff7f8;border-color:#f0d9de}
+.ppe-row input{border-color:#e5c5cc}
+.ppe-percent{color:#b5122b}
+.ppe-remove{background:#fff0f2;color:#a3122b}
+.item{border-color:#f0d9de}
+#dashboard>.panel[style]{background:linear-gradient(120deg,#970e28,#d7193f)!important;color:#fff!important;border-color:#d7193f!important}
+#dashboard>.panel[style] div{color:#fff!important}
+#dashboard>.panel[style] div:first-child{color:#ffe2e7!important}
+#dashboard>.section-title:before{background:#d7193f}
+.logout-btn{border-color:#ffffff66;background:#ffffff18}
+@media print{
+ .print-record{border-color:#b5122b}
+ .print-job h3{border-bottom-color:#d9aab4}
+}
 </style></head>
 <body>
 
