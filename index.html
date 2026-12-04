@@ -84,31 +84,31 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-seri
  .auth-field{margin-bottom:5px}.auth-field input{height:32px}
  .auth-submit{padding:7px}
 }
-/* Readable translucent login card and fields */
+/* Balanced transparency: let the background show through while keeping text clear */
 .auth-card{
- background:rgba(255,255,255,.88)!important;
- border:1.5px solid rgba(255,255,255,.94)!important;
+ background:rgba(255,255,255,.73)!important;
+ border:1.5px solid rgba(255,255,255,.88)!important;
  border-top:3px solid #d71920!important;
- box-shadow:0 9px 26px rgba(0,0,0,.30)!important;
- backdrop-filter:blur(8px)!important;
+ box-shadow:0 9px 26px rgba(0,0,0,.28)!important;
+ backdrop-filter:blur(2px)!important;
 }
-.auth-card h2{color:#97131a!important;text-shadow:none!important}
-.auth-intro{color:#424b50!important;text-shadow:none!important}
-.auth-field label{color:#97131a!important;text-shadow:none!important}
+.auth-card h2{color:#97131a!important;text-shadow:0 1px 1px rgba(255,255,255,.35)!important}
+.auth-intro{color:#343d42!important;text-shadow:0 1px 1px rgba(255,255,255,.3)!important}
+.auth-field label{color:#97131a!important;text-shadow:0 1px 1px rgba(255,255,255,.35)!important}
 .auth-field input{
- background:rgba(255,255,255,.92)!important;
- border:1.4px solid #c98d91!important;
+ background:rgba(255,255,255,.86)!important;
+ border:1.4px solid rgba(180,112,119,.75)!important;
  color:#263238!important;
- box-shadow:inset 0 1px 2px rgba(0,0,0,.04)!important;
+ box-shadow:inset 0 1px 2px rgba(0,0,0,.035)!important;
 }
-.auth-field input::placeholder{color:#7c8589!important}
+.auth-field input::placeholder{color:#737b80!important}
 .auth-field input:focus{
- background:#fff!important;border-color:#d71920!important;
+ background:rgba(255,255,255,.94)!important;border-color:#d71920!important;
  box-shadow:0 0 0 2px rgba(215,25,32,.14)!important;
 }
-.auth-link{color:#97131a!important;text-shadow:none!important}
-.auth-message{background:#fff0e9;color:#963b20}
-.auth-recovery{background:rgba(255,250,235,.97);color:#714d14}
+.auth-link{color:#97131a!important;text-shadow:0 1px 1px rgba(255,255,255,.35)!important}
+.auth-message{background:rgba(255,240,233,.96);color:#963b20}
+.auth-recovery{background:rgba(255,250,235,.96);color:#714d14}
 </style></head>
 <body>
 
