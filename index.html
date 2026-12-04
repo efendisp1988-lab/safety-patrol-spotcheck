@@ -373,6 +373,18 @@ button,input,select,textarea{font-family:Arial,Helvetica,sans-serif!important}
  .metric{min-height:94px!important}
 }
 
+
+/* PRINT-ONLY FIX: allow report container to flow instead of pushing all content to page 2 */
+@media print{
+  .print-record{
+    break-inside:auto!important;
+    page-break-inside:auto!important;
+  }
+  .print-job{
+    break-inside:avoid-page!important;
+    page-break-inside:avoid!important;
+  }
+}
 </style></head>
 <body>
 
