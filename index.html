@@ -109,49 +109,81 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-seri
 .auth-link{color:#97131a!important;text-shadow:0 1px 1px rgba(255,255,255,.35)!important}
 .auth-message{background:rgba(255,240,233,.96);color:#963b20}
 .auth-recovery{background:rgba(255,250,235,.96);color:#714d14}
-/* App interior theme: clean red and white palette; login artwork/form untouched */
+/* Soft red-white interior theme — login screen and form logic untouched */
 :root{
- --green:#b5122b;--green2:#d7193f;--lime:#ffe3e8;
- --bg:#fff7f8;--ink:#302126;--muted:#78666b;--line:#f0d9de;
- --red:#b5122b;--amber:#b7791f;--navy:#8f1028;--orange:#d7193f;
+ --green:#a94759;--green2:#c96a79;--lime:#f8e4e7;
+ --bg:#fbf6f6;--ink:#382a2d;--muted:#837277;--line:#eee1e3;
+ --red:#b84f61;--amber:#b7791f;--navy:#75404b;--orange:#d98672;
 }
-body:not(.auth-screen){background:linear-gradient(180deg,#fff0f2 0,#fffafa 360px,#fff7f8 100%);color:#302126}
-.top{background:linear-gradient(120deg,#920d25 0%,#bd1230 62%,#e32645 100%);box-shadow:0 12px 28px #8f102826}
-.top .mark{background:#fff;color:#b5122b}
-.top p,.top .sub{color:#ffe8ec}
-.nav{background:#ffffffed;border-color:#f0d9de;box-shadow:0 7px 20px #8f10280d}
-.nav button{color:#a3122b}
-.nav button.active{background:linear-gradient(135deg,#a70f2a,#dc1c40);border-color:#b5122b;color:#fff;box-shadow:0 5px 12px #b5122b30}
-.card,.panel{border-color:#f0d9de;box-shadow:0 7px 22px #8f10280b}
-.metric{background:linear-gradient(145deg,#fff,#fff5f6)}
-.metric strong{color:#b5122b}
-.metric:after{background:#f9dce280}
-.section-title:before{background:#d7193f!important}
-.btn.primary,.primary{background:linear-gradient(135deg,#a70f2a,#dc1c40);color:#fff;box-shadow:0 5px 12px #b5122b24}
-.btn.secondary,.secondary{background:#fde9ed;color:#a3122b}
-.btn.danger,.danger{background:#fff0f2;color:#a3122b}
-.field input,.field select,.field textarea{border-color:#e5c5cc;background:#fff;outline-color:#c8102e}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#c8102e;box-shadow:0 0 0 3px #c8102e18}
-.check{background:#fff5f6;border:1px solid #f3e0e4}
-.check input{accent-color:#c8102e}
-.pill{background:#fde9ed;color:#a3122b}
-.pill.open{background:#fff2db;color:#925d12}
-.pill.done{background:#fce7ec;color:#a3122b}
-.pill.high{background:#ffe5e8;color:#a3122b}
-.note{background:#fff8e8;border-color:#f1dfb7}
-.ppe-row{background:#fff7f8;border-color:#f0d9de}
-.ppe-row input{border-color:#e5c5cc}
-.ppe-percent{color:#b5122b}
-.ppe-remove{background:#fff0f2;color:#a3122b}
-.item{border-color:#f0d9de}
-#dashboard>.panel[style]{background:linear-gradient(120deg,#970e28,#d7193f)!important;color:#fff!important;border-color:#d7193f!important}
+body:not(.auth-screen){
+ background:
+  radial-gradient(ellipse at 95% 2%,rgba(244,213,218,.42),transparent 32%),
+  linear-gradient(180deg,#fbf1f2 0,#fffdfd 360px,#fbf7f7 100%);
+ color:#382a2d
+}
+.top{
+ background:linear-gradient(120deg,#873b4a 0%,#aa4b5c 55%,#ca7480 100%);
+ box-shadow:0 10px 26px rgba(117,64,75,.15)
+}
+.top .mark{background:#fff;color:#a94759}
+.top p,.top .sub{color:#fff0f1}
+.nav{
+ background:rgba(255,255,255,.92);border-color:#eee1e3;
+ box-shadow:0 6px 18px rgba(117,64,75,.08)
+}
+.nav button{color:#94515e}
+.nav button.active{
+ background:linear-gradient(135deg,#a64c5d,#c87581);
+ border-color:#b65c6d;color:#fff;
+ box-shadow:0 4px 10px rgba(166,76,93,.18)
+}
+.card,.panel{
+ border-color:#eee1e3;
+ box-shadow:0 6px 20px rgba(117,64,75,.065)
+}
+.metric{background:linear-gradient(145deg,#fff,#fcf5f6)}
+.metric strong{color:#a94759}
+.metric:after{background:rgba(242,218,222,.55)}
+.section-title:before{background:#d98672!important}
+.btn.primary,.primary{
+ background:linear-gradient(135deg,#a94b5d,#c87581);
+ color:#fff;box-shadow:0 4px 10px rgba(169,75,93,.17)
+}
+.btn.secondary,.secondary{background:#f6e9eb;color:#914b59}
+.btn.danger,.danger{background:#fbebed;color:#a24b5c}
+.field input,.field select,.field textarea{
+ border-color:#e6d4d8;background:#fff;outline-color:#bd7180
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:#bd7180;box-shadow:0 0 0 3px rgba(189,113,128,.12)
+}
+.check{background:#fcf7f7;border:1px solid #f0e3e5}
+.check input{accent-color:#b65d6e}
+.pill{background:#f6e9eb;color:#914b59}
+.pill.open{background:#fff4e4;color:#92652a}
+.pill.done{background:#eaf3eb;color:#47734f}
+.pill.high{background:#fae9e9;color:#a24b5c}
+.note{background:#fff9ef;border-color:#f0e4cf}
+.ppe-row{background:#fcf7f7;border-color:#eee1e3}
+.ppe-row input{border-color:#e6d4d8}
+.ppe-percent{color:#a94759}
+.ppe-remove{background:#fbebed;color:#a24b5c}
+.item{border-color:#eee1e3}
+#dashboard>.panel[style]{
+ background:linear-gradient(120deg,#88404e,#b85f70)!important;
+ color:#fff!important;border-color:#b85f70!important
+}
 #dashboard>.panel[style] div{color:#fff!important}
-#dashboard>.panel[style] div:first-child{color:#ffe2e7!important}
-#dashboard>.section-title:before{background:#d7193f}
-.logout-btn{border-color:#ffffff66;background:#ffffff18}
+#dashboard>.panel[style] div:first-child{color:#ffe9ec!important}
+#dashboard>.section-title:before{background:#d98672}
+.logout-btn{border-color:#ffffff70;background:#ffffff20}
+@media(hover:hover){
+ .card,.panel,.item{transition:box-shadow .18s ease,transform .18s ease}
+ .card:hover,.item:hover{box-shadow:0 9px 23px rgba(117,64,75,.10);transform:translateY(-1px)}
+}
 @media print{
- .print-record{border-color:#b5122b}
- .print-job h3{border-bottom-color:#d9aab4}
+ .print-record{border-color:#bd7180}
+ .print-job h3{border-bottom-color:#dfc2c8}
 }
 </style></head>
 <body>
