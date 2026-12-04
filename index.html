@@ -93,7 +93,7 @@ function renderActivities(){
  $('activityList').querySelectorAll('[data-del-photo]').forEach(btn=>btn.onclick=()=>{const card=btn.closest('[data-aid]'),a=activities.find(x=>x.id===card.dataset.aid);a.photos.splice(Number(btn.dataset.delPhoto),1);renderActivities()});
 }
 $('addActivity').onclick=()=>{activities.push(makeActivity());renderActivities()};
-$('patrollerRole').addEventListener('change',()=>{$('patrollerRoleOther').classList.toggle('hidden',$('patrollerRole').value!=='__other__');if($('patrollerRole').value!=='__other__')$('patrollerRoleOther').value=''});
+$('patrollerRole').addEventListener('change',()=>{$('patrollerRoleOther').classList.toggle('hidden',$('patrollerRole').value!=='__other__');$('patrollerRoleOther').required=$('patrollerRole').value==='__other__';if($('patrollerRole').value!=='__other__')$('patrollerRoleOther').value=''});
 function newForm(){ $('findingForm').reset();$('editId').value='';$('formTitle').textContent='Input Temuan Baru';activities=[makeActivity()];renderActivities();$('date').value=today();$('time').value=nowTime()}
 $('resetForm').onclick=()=>{newForm();showTab('dashboard')};
 function val(id){return $(id).value.trim()}
