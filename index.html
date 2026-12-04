@@ -80,7 +80,13 @@ function renderActivities(){
  $('activityList').querySelectorAll('[data-aid]').forEach(card=>{const a=activities.find(x=>x.id===card.dataset.aid);renderActivityPpe(card,a);card.querySelectorAll('[data-add-ppe]').forEach(btn=>btn.onclick=()=>{const arr=btn.dataset.addPpe==='used'?a.usedPpeItems:a.missingPpeItems;arr.push({name:'',count:'',total:''});renderActivityPpe(card,a)})});
  
  $('activityList').querySelectorAll('[data-ak]').forEach(el=>el.addEventListener('input',()=>{const card=el.closest('[data-aid]'),a=activities.find(x=>x.id===card.dataset.aid);a[el.dataset.ak]=el.value}));
- $('activityList').querySelectorAll('textarea[data-ak="description"],textarea[data-ak="recommendation"]').forEach(el=>{el.addEventListener('focus',()=>{if(!el.value.trim())el.value='1. ';const card=el.closest('[data-aid]'),a=activities.find(x=>x.id===card.dataset.aid);a[el.dataset.ak]=el.value});el.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey)return;e.preventDefault();const before=el.value.slice(0,el.selectionStart),match=before.match(/(?:^|\\n)(\\d+)\\. [^\\n]*$/),next=match?Number(match[1])+1:1;const pos=el.selectionStart,insert='\\n'+next+'. ';el.setRangeText(insert,pos,el.selectionEnd,'end');el.dispatchEvent(new Event('input',{bubbles:true}))})});
+ $('activityList').querySelectorAll('textarea[data-ak="description"],textarea[data-ak="recommendation"]').forEach(el=>{
+  el.addEventListener('focus',()=>{if(!el.value.trim()){el.value='1. ';el.dispatchEvent(new Event('input',{bubbles:true}))}});
+  el.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey)return;e.preventDefault();
+   const pos=el.selectionStart,before=el.value.slice(0,pos),lines=before.split('\n'),last=lines[lines.length-1],m=last.match(/^\s*(\d+)\.\s*/),next=m?Number(m[1])+1:1;
+   el.setRangeText('\n'+next+'. ',pos,el.selectionEnd,'end');el.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+ });
  $('activityList').querySelectorAll('[data-del-activity]').forEach(btn=>btn.onclick=()=>{if(activities.length>1){activities=activities.filter(x=>x.id!==btn.dataset.delActivity);renderActivities()}});
  $('activityList').querySelectorAll('[data-aid]').forEach(card=>{const a=activities.find(x=>x.id===card.dataset.aid),camera=card.querySelector('[data-camera-input]'),gallery=card.querySelector('[data-gallery-input]');card.querySelector('[data-open-camera]').onclick=()=>camera.click();card.querySelector('[data-open-gallery]').onclick=()=>gallery.click();[camera,gallery].forEach(inp=>inp.onchange=async()=>{for(const file of [...inp.files])if(file.type.startsWith('image/'))a.photos.push(await fileData(file));renderActivities()})});
  $('activityList').querySelectorAll('[data-del-photo]').forEach(btn=>btn.onclick=()=>{const card=btn.closest('[data-aid]'),a=activities.find(x=>x.id===card.dataset.aid);a.photos.splice(Number(btn.dataset.delPhoto),1);renderActivities()});
