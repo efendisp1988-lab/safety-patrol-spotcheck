@@ -327,6 +327,16 @@ body:not(.auth-screen){
  .print-job h3{border-bottom-color:#e1b5be}
 }
 
+
+/* RESTORE OUTLINE ICONS — prevent browser default solid SVG fills */
+.mark{display:grid!important;place-items:center!important}
+.mark svg{display:block!important;width:44px!important;height:44px!important;fill:none!important;stroke:#a90d25!important;stroke-width:3!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.nav button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important}
+.nav button svg{display:block!important;width:21px!important;height:21px!important;flex:0 0 21px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.nav button svg path,.nav button svg circle,.nav button svg ellipse,.nav button svg rect{fill:none!important;stroke:currentColor!important}
+.metric-icon svg{display:block!important;width:39px!important;height:39px!important;fill:none!important;stroke:#b20d29!important;stroke-width:3.2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.metric-icon svg path,.metric-icon svg rect,.metric-icon svg circle{fill:none!important;stroke:#b20d29!important}
+@media(max-width:430px){.mark svg{width:39px!important;height:39px!important}.nav button{gap:4px!important}.nav button svg{width:18px!important;height:18px!important;flex-basis:18px!important}.metric-icon svg{width:32px!important;height:32px!important}}
 /* FIXED DASHBOARD LAYERING, TYPOGRAPHY AND MOBILE PROPORTIONS */
 body{font-family:Arial,Helvetica,sans-serif!important}
 button,input,select,textarea{font-family:Arial,Helvetica,sans-serif!important}
