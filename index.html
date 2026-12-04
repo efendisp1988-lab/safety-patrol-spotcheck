@@ -405,6 +405,29 @@ button,input,select,textarea{font-family:Arial,Helvetica,sans-serif!important}
  #printReportContent .print-photos{justify-items:start!important;justify-content:start!important}
  #printReportContent .print-photos img,
  #printReportContent .print-photos.single img{width:100%;height:300px;max-height:300px;object-fit:contain;object-position:left center}
+}
+/* FINAL PDF ACTIVITY LAYOUT: one activity full width; multiple activities two columns */
+@media print{
+ #printReportContent>.print-record{
+   display:grid!important;
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   align-items:start!important;
+   column-gap:8px!important;
+   row-gap:6px!important;
+ }
+ #printReportContent>.print-record>h2,
+ #printReportContent>.print-record>.print-subtitle,
+ #printReportContent>.print-record>.print-thanks{grid-column:1/-1!important}
+ #printReportContent>.print-record>.print-job{
+   display:block!important;width:100%!important;min-width:0!important;
+   margin:0!important;align-self:start!important;
+   break-inside:avoid!important;page-break-inside:avoid!important;
+ }
+ #printReportContent>.print-record.one-activity>.print-job{grid-column:1/-1!important}
+ #printReportContent>.print-record.multi-activity>.print-job{grid-column:auto!important}
+ #printReportContent .print-photos{display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+ #printReportContent .print-photos img,
+ #printReportContent .print-photos.single img{width:100%!important;height:300px!important;max-height:300px!important;object-fit:contain!important;object-position:left center!important}
 }</style></head>
 <body>
 
@@ -556,8 +579,8 @@ $('printReport').onclick=async()=>{
  const fmtDate=v=>{if(!v)return '-';return new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(new Date(v+'T00:00:00'))};
  const reports=records.map(x=>{
   const lineList=(items,legacy)=>{const vals=Array.isArray(items)&&items.length?items.map(v=>(v.name||'APD')+' — '+(v.count===''?'—':v.count)+' dari '+(v.total===''?'—':v.total)+' ('+ppePercent(v.count,v.total)+')'):(legacy?String(legacy).split(/\n|;/).map(t=>t.trim()).filter(Boolean):[]);return vals.length?'<div class="print-lines">'+vals.map((t,i)=>'<div>'+(i+1)+'. '+esc(t)+'</div>').join('')+'</div>':'<div>-</div>'};
-  const acts=activityListOf(x).map((v,i)=>'<section class="print-job"><h3>Aktivitas '+(i+1)+': '+esc(v.jobType||'-')+'</h3><div><b>Pekerja:</b> '+esc(v.worker||'-')+' · <b>Kemandoran:</b> '+esc(v.mandor||'-')+'</div><div><b>Jenis temuan:</b> '+esc(v.type||'-')+'</div><p><b>APD digunakan:</b>'+lineList(v.usedPpeItems,v.usedText||v.usedPpe||'')+'</p><p><b>APD tidak digunakan:</b>'+lineList(v.missingPpeItems,v.missingText||v.missingPpe||'')+'</p><p><b>Keterangan Temuan:</b><div class="print-lines">'+esc(v.description||'-')+'</div></p><p><b>Rekomendasi Perbaikan:</b><div class="print-lines">'+esc(v.recommendation||'-')+'</div></p>'+(v.photos&&v.photos.length?'<div class="print-photos '+(v.photos.length===1?'single':'collage')+'">'+v.photos.map((p,j)=>'<img src="'+p+'" alt="Foto aktivitas '+(j+1)+'">').join('')+'</div>':'')+'</section>').join('');
-  return '<article class="print-record"><h2>Safety Patrol – Spot Check</h2><div class="print-subtitle">'+esc(fmtDate(x.date))+' · Jam: '+esc(x.time||'-')+' · Kebun: '+esc(x.estate||'-')+' · Divisi: '+esc(x.division||'-')+' · Petugas: '+esc(x.patroller||'-')+' · Jabatan: '+esc(x.patrollerRole||'-')+'</div>'+acts+'<div class="print-thanks">Terima Kasih<br><i>Salam Safety</i></div></article>'
+  const activityItems=activityListOf(x); const acts=activityItems.map((v,i)=>'<section class="print-job"><h3>Aktivitas '+(i+1)+': '+esc(v.jobType||'-')+'</h3><div><b>Pekerja:</b> '+esc(v.worker||'-')+' · <b>Kemandoran:</b> '+esc(v.mandor||'-')+'</div><div><b>Jenis temuan:</b> '+esc(v.type||'-')+'</div><p><b>APD digunakan:</b>'+lineList(v.usedPpeItems,v.usedText||v.usedPpe||'')+'</p><p><b>APD tidak digunakan:</b>'+lineList(v.missingPpeItems,v.missingText||v.missingPpe||'')+'</p><p><b>Keterangan Temuan:</b><div class="print-lines">'+esc(v.description||'-')+'</div></p><p><b>Rekomendasi Perbaikan:</b><div class="print-lines">'+esc(v.recommendation||'-')+'</div></p>'+(v.photos&&v.photos.length?'<div class="print-photos '+(v.photos.length===1?'single':'collage')+'">'+v.photos.map((p,j)=>'<img src="'+p+'" alt="Foto aktivitas '+(j+1)+'">').join('')+'</div>':'')+'</section>').join('');
+  return '<article class="print-record '+(activityItems.length===1?'one-activity':'multi-activity')+'"><h2>Safety Patrol – Spot Check</h2><div class="print-subtitle">'+esc(fmtDate(x.date))+' · Jam: '+esc(x.time||'-')+' · Kebun: '+esc(x.estate||'-')+' · Divisi: '+esc(x.division||'-')+' · Petugas: '+esc(x.patroller||'-')+' · Jabatan: '+esc(x.patrollerRole||'-')+'</div>'+acts+'<div class="print-thanks">Terima Kasih<br><i>Salam Safety</i></div></article>'
  }).join('');
  $('printReportContent').innerHTML=(companyProfile.logo?'<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><img src="'+companyProfile.logo+'" style="max-width:58px;max-height:42px;object-fit:contain"><div><b style="font-size:10pt">'+esc(companyProfile.name||'')+'</b></div></div>':(companyProfile.name?'<div style="font-weight:700;margin-bottom:10px">'+esc(companyProfile.name)+'</div>':''))+'<h1 class="print-heading">LAPORAN SAFETY PATROL – SPOT CHECK</h1>'+reports;
  window.print()
