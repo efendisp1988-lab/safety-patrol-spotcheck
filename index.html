@@ -428,7 +428,24 @@ button,input,select,textarea{font-family:Arial,Helvetica,sans-serif!important}
  #printReportContent .print-photos{display:flex!important;flex-direction:column!important;align-items:flex-start!important}
  #printReportContent .print-photos img,
  #printReportContent .print-photos.single img{width:100%!important;height:300px!important;max-height:300px!important;object-fit:contain!important;object-position:left center!important}
-}</style></head>
+}
+/* MANAGEMENT REPORT FINISH — visual styling only; preserve all report geometry and pagination */
+@media print{
+ #printReportContent{font-family:Arial,Helvetica,sans-serif!important;color:#26313a!important}
+ #printReportContent>.print-heading{color:#8f1028!important;font-family:Arial,Helvetica,sans-serif!important;font-weight:800!important;letter-spacing:.35px!important}
+ #printReportContent>div:first-child{color:#28333b!important}
+ #printReportContent>div:first-child b{color:#7f1025!important;font-weight:800!important}
+ #printReportContent>.print-record{border-color:#a94a5c!important;background:#fff!important;color:#26313a!important}
+ #printReportContent>.print-record>h2{color:#85152a!important;font-weight:800!important}
+ #printReportContent>.print-record>.print-subtitle{color:#56616b!important;font-weight:600!important}
+ #printReportContent .print-job{border-color:#c98b96!important;background:#fff!important;color:#26313a!important}
+ #printReportContent .print-job h3{color:#86152b!important;border-bottom-color:#d8aab1!important;font-weight:800!important}
+ #printReportContent .print-job b{color:#3d3034!important;font-weight:700!important}
+ #printReportContent .print-lines{color:#303b43!important}
+ #printReportContent .print-photos img{border-color:#c9a4aa!important;background:#faf8f8!important}
+ #printReportContent>.print-record>.print-thanks{color:#7f2435!important;font-weight:700!important}
+}
+</style></head>
 <body>
 
 <div id="authScreen" class="auth-screen">
