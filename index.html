@@ -185,6 +185,147 @@ body:not(.auth-screen){
  .print-record{border-color:#bd7180}
  .print-job h3{border-bottom-color:#dfc2c8}
 }
+/* Premium red-white dashboard refresh — login, forms and data logic remain untouched */
+:root{
+ --green:#b20f27;--green2:#d71937;--lime:#ffe0e5;--bg:#f7f5f5;
+ --ink:#211b20;--muted:#70656a;--line:#eadde0;--red:#b20f27;
+ --amber:#d5a13b;--navy:#6f1022;--orange:#ed6b45;
+}
+body:not(.auth-screen){
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(210,24,52,.08),transparent 28%),
+  linear-gradient(180deg,#f7eeee 0,#fff 380px,#f7f5f5 100%);
+ color:#211b20
+}
+.top{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(112deg,#71091b 0%,#a80e27 48%,#d71937 100%);
+ padding:25px 19px 29px;border-radius:0 0 30px 30px;
+ box-shadow:0 14px 30px rgba(112,9,27,.23)
+}
+.top:before{
+ content:"";position:absolute;z-index:-1;right:-72px;top:-145px;width:300px;height:300px;
+ border:1px solid rgba(255,255,255,.25);border-radius:50%;
+ box-shadow:0 0 0 20px rgba(255,255,255,.055),0 0 0 44px rgba(255,255,255,.04),0 0 0 72px rgba(255,255,255,.025)
+}
+.top:after{
+ content:"";position:absolute;z-index:-1;left:-12%;right:-12%;bottom:-45px;height:70px;
+ background:linear-gradient(90deg,#fff 0%,#f6dce1 45%,#fff 100%);
+ border-radius:50% 50% 0 0;opacity:.98
+}
+.top .mark{
+ width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#fff,#ffe9ed);
+ color:#a70d26;font-size:29px;box-shadow:0 6px 18px rgba(0,0,0,.2);border:1px solid #fff
+}
+.top h1{font-size:22px;font-weight:950;letter-spacing:.025em;text-shadow:0 2px 8px #4e0714}
+.top p{font-size:10px;letter-spacing:.14em;font-weight:850;color:#ffe7eb}
+.top .sub{margin-top:22px;padding-left:12px;border-left:3px solid #f3c45d;color:#fff;font-weight:600}
+.logout-btn{border:1px solid #ffffff75!important;background:#ffffff1c!important;color:#fff!important;box-shadow:0 4px 12px #65081730}
+.wrap{max-width:850px;padding:18px 14px 100px}
+.nav{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
+ position:sticky;top:8px;z-index:10;margin:0 0 19px;padding:7px;
+ background:rgba(255,255,255,.96);border:1px solid #ead9dd;border-radius:19px;
+ box-shadow:0 9px 25px rgba(93,24,37,.10);backdrop-filter:blur(12px)
+}
+.nav button{border:0;border-radius:13px;padding:12px 4px;background:transparent;color:#6e2634;font-size:12px;font-weight:800}
+.nav button.active{
+ background:linear-gradient(135deg,#9e0b24,#d71937);color:#fff;
+ box-shadow:0 6px 14px rgba(174,12,39,.28),inset 0 1px 0 #ffffff40
+}
+.dashboard-hero{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:8px;
+ min-height:188px;margin:0 0 18px;padding:22px 18px;border-radius:24px;
+ color:#fff;background:
+  radial-gradient(circle at 86% 48%,rgba(255,255,255,.14),transparent 28%),
+  linear-gradient(115deg,#85091e 0%,#b20f2b 52%,#e12642 100%);
+ border:1px solid #e35b6d;box-shadow:0 12px 26px rgba(125,12,34,.19)
+}
+.dashboard-hero:before{
+ content:"";position:absolute;z-index:-1;right:-42px;bottom:-100px;width:280px;height:210px;
+ border:2px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 16px #ffffff0c,0 0 0 35px #ffffff08
+}
+.dashboard-hero:after{
+ content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:5px;
+ background:linear-gradient(90deg,#f6c95e,#fff0c4,#f6c95e)
+}
+.hero-copy{max-width:75%;min-width:0}
+.hero-kicker{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:900;letter-spacing:.15em;color:#ffe8a8}
+.hero-kicker span{display:inline-block;width:5px;height:20px;border-radius:6px;background:#f4c34f;box-shadow:0 0 12px #f4c34f66}
+.hero-title{font-size:clamp(22px,5vw,29px);font-weight:950;line-height:1.08;letter-spacing:-.035em;margin:11px 0 8px;text-shadow:0 2px 10px #68091d55}
+.hero-caption{font-size:12px;line-height:1.45;color:#ffedf0;max-width:330px}
+.hero-motto{margin-top:15px;font-size:9px;font-weight:900;letter-spacing:.09em;color:#ffe6a0}
+.hero-emblem{
+ flex:0 0 92px;width:92px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ border:1px solid #ffffff70;border-radius:48px 48px 25px 25px;background:linear-gradient(145deg,#ffffff25,#ffffff0a);
+ box-shadow:inset 0 1px 0 #ffffff55,0 8px 18px #65081730;transform:rotate(4deg)
+}
+.hero-shield{
+ width:57px;height:57px;display:grid;place-items:center;border:3px solid #fff;border-radius:17px 17px 22px 22px;
+ color:#fff;font-size:39px;font-weight:900;text-shadow:0 2px 8px #650817
+}
+.hero-emblem-label{margin-top:7px;font-size:9px;line-height:1.05;letter-spacing:.13em;font-weight:950;color:#ffe7a4;text-align:center}
+.cards{gap:12px}
+.card,.panel{
+ background:linear-gradient(145deg,#fff 0%,#fff 65%,#fff7f8 100%);
+ border:1px solid #ebdfe2;border-radius:21px;
+ box-shadow:0 8px 22px rgba(83,24,37,.075),inset 0 1px 0 #fff
+}
+.metric{position:relative;overflow:hidden;min-height:112px;padding:17px 16px}
+.metric:before{
+ content:"";position:absolute;right:-20px;bottom:-49px;width:125px;height:88px;
+ background:linear-gradient(135deg,#f7d9de,#d71937);border-radius:70% 0 0 0;transform:rotate(-8deg);opacity:.92
+}
+.metric:after{content:"";position:absolute;right:13px;top:14px;width:31px;height:31px;border:2px solid #c91a35;border-radius:10px;opacity:.12}
+.metric small{position:relative;z-index:1;color:#76646a;font-size:12px;font-weight:800;letter-spacing:.015em}
+.metric strong{position:relative;z-index:1;display:block;margin-top:5px;font-size:35px;font-weight:950;line-height:1;color:#9c0d25}
+.section-title{font-size:20px;font-weight:950;letter-spacing:-.025em;margin:23px 2px 13px;color:#281b20}
+#dashboard>.section-title:before{content:"";width:7px;height:25px;border-radius:5px;background:linear-gradient(180deg,#f2bd4b,#d71937);box-shadow:0 2px 6px #a70d2633}
+.item{
+ position:relative;overflow:hidden;margin-bottom:12px;padding:16px 15px 15px 19px;
+ border:1px solid #ebdfe2;border-radius:20px;background:linear-gradient(125deg,#fff,#fffafa);
+ box-shadow:0 7px 20px rgba(83,24,37,.07)
+}
+.item:before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:5px;border-radius:0 5px 5px 0;background:linear-gradient(180deg,#ed5266,#a80d28)}
+.item h3{font-size:16px;font-weight:900;color:#2b1d22}
+.item p{color:#5c5054}
+.pill{background:#fbe5e9;color:#9e1029;font-weight:900}
+.pill.open{background:#fff1d7;color:#8e5d12}
+.pill.done{background:#e8f3eb;color:#3e704a}
+.pill.high{background:#ffe0e4;color:#a20f2a}
+.btn{border-radius:13px;font-weight:850}
+.primary,.btn.primary{background:linear-gradient(135deg,#9e0b24,#d71937);color:#fff;box-shadow:0 5px 13px #a80d2828}
+.secondary,.btn.secondary{background:#f8e8eb;color:#9c1028;border:1px solid #f0d1d8}
+.danger,.btn.danger{background:#fff0f2;color:#a20f2a}
+.field input,.field select,.field textarea{border-color:#e4cbd1;background:#fff;border-radius:12px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#c21a36;box-shadow:0 0 0 3px #c21a3618}
+.check{background:#fff7f8;border:1px solid #f0e1e4}
+.check input{accent-color:#b20f2b}
+.note{background:#fff8e9;border:1px solid #f1dfb6;color:#77521b}
+.ppe-row{background:#fff8f9;border-color:#eedde1}
+.ppe-row input{border-color:#e4cbd1}
+.ppe-percent{color:#a50d28}
+.ppe-remove{background:#fff0f2;color:#a20f2a}
+@media(max-width:430px){
+ .top{padding:20px 16px 25px}.top h1{font-size:20px}.top .sub{font-size:12px;margin-top:18px}
+ .wrap{padding:14px 11px 90px}
+ .nav{gap:4px;padding:6px;border-radius:16px}.nav button{font-size:10px;padding:11px 2px}
+ .dashboard-hero{min-height:170px;padding:17px 14px;border-radius:20px;gap:4px}
+ .hero-copy{max-width:76%}.hero-kicker{font-size:8px;letter-spacing:.1em}
+ .hero-title{font-size:22px;margin:9px 0 6px}.hero-caption{font-size:10px}
+ .hero-motto{font-size:7px;letter-spacing:.045em;margin-top:12px}
+ .hero-emblem{flex-basis:67px;width:67px;height:86px;border-radius:36px 36px 19px 19px}
+ .hero-shield{width:43px;height:43px;border-radius:13px;font-size:29px}
+ .hero-emblem-label{font-size:7px}
+ .cards{gap:9px}.metric{min-height:104px;padding:14px 12px}.metric strong{font-size:31px}
+ .metric:before{width:95px;height:70px;right:-19px;bottom:-40px}
+ .section-title{font-size:18px;margin-top:21px}
+ .item{padding:14px 12px 13px 16px;border-radius:17px}
+}
+@media print{
+ .print-record{border-color:#b20f2b}
+ .print-job h3{border-bottom-color:#e1b5be}
+}
 </style></head>
 <body>
 
@@ -237,7 +378,7 @@ body:not(.auth-screen){
 <main class="wrap"><section id="printReportContent" class="print-only"></section>
 <nav class="nav no-print"><button type="button" class="active" data-tab="dashboard" onclick="return openAppTab(&quot;dashboard&quot;)">Dashboard</button><button type="button" data-tab="form" onclick="return openAppTab(&quot;form&quot;)">+ Temuan Baru</button><button type="button" data-tab="records" onclick="return openAppTab(&quot;records&quot;)">Data Temuan</button><button type="button" data-tab="profile" onclick="return openAppTab(&quot;profile&quot;)">Profil</button></nav>
 <section id="dashboard">
-<div class="panel" style="margin-bottom:14px;background:linear-gradient(120deg,#123b32,#1b5948);color:#fff;border:0;padding:17px 18px"><div style="font-size:11px;letter-spacing:.12em;font-weight:800;color:#d5e9a6">FIELD SAFETY MONITORING</div><div style="font-size:21px;font-weight:900;line-height:1.15;margin:5px 0">Selamat Bertugas, Safety Team!</div><div style="font-size:12px;color:#e0eee6">Catat temuan, dokumentasikan kondisi, dan dorong perbaikan.</div></div>
+<div class="dashboard-hero"><div class="hero-copy"><div class="hero-kicker"><span></span> FIELD SAFETY MONITORING</div><div class="hero-title">Selamat Bertugas,<br>Safety Team!</div><div class="hero-caption">Catat temuan, dokumentasikan kondisi, dan dorong perbaikan.</div><div class="hero-motto">OBSERVE&nbsp; · &nbsp;DOCUMENT&nbsp; · &nbsp;CORRECT&nbsp; · &nbsp;IMPROVE</div></div><div class="hero-emblem" aria-hidden="true"><div class="hero-shield">✓</div><div class="hero-emblem-label">SAFETY<br>FIRST</div></div></div>
 <div class="cards">
 <div class="card metric"><small>Total temuan</small><strong id="mTotal">0</strong></div>
 
