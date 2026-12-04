@@ -374,37 +374,67 @@ button,input,select,textarea{font-family:Arial,Helvetica,sans-serif!important}
 }
 
 
-/* PRINT FIX 3: restore two-column grid and keep footer in normal grid flow */
+/* PRINT FIX 4: stable full-width report flow; prevent blank first page and detached footer */
 @media print{
+  #printReportContent{
+    display:block!important;
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .print-heading{
+    break-after:avoid!important;
+    page-break-after:avoid!important;
+  }
   .print-record{
-    display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:8px 12px!important;
-    column-count:initial!important;
+    display:block!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    margin:0!important;
+    padding:8px!important;
+    border:1px solid #b20f2b!important;
+    overflow:visible!important;
     break-inside:auto!important;
     page-break-inside:auto!important;
-    overflow:visible!important;
+    column-count:1!important;
   }
   .print-record>h2,
-  .print-record>.print-subtitle,
-  .print-record>.print-thanks{grid-column:1/-1!important}
+  .print-record>.print-subtitle{
+    display:block!important;
+    width:100%!important;
+  }
   .print-job{
     display:block!important;
-    width:auto!important;
-    min-width:0!important;
+    width:100%!important;
+    max-width:none!important;
     box-sizing:border-box!important;
-    break-inside:avoid-page!important;
+    margin:6px 0!important;
+    break-inside:auto!important;
+    page-break-inside:auto!important;
+  }
+  .print-photos{
+    display:block!important;
+    width:100%!important;
+    margin-top:7px!important;
+  }
+  .print-photos img,
+  .print-photos.single img{
+    width:100%!important;
+    height:260px!important;
+    max-height:260px!important;
+    object-fit:contain!important;
+    break-inside:avoid!important;
     page-break-inside:avoid!important;
   }
   .print-thanks{
     display:block!important;
+    width:100%!important;
+    margin:10px 0 0!important;
     clear:none!important;
     break-inside:avoid!important;
     page-break-inside:avoid!important;
-    margin-top:10px!important;
   }
-}
-</style></head>
+}</style></head>
 <body>
 
 <div id="authScreen" class="auth-screen">
