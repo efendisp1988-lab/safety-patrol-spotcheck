@@ -1,0 +1,19 @@
+{
+  "name": "Safety Patrol - Spotcheck",
+  "short_name": "Spotcheck",
+  "description": "Aplikasi observasi keselamatan kerja offline",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f3",
+  "theme_color": "#123b32",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
