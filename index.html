@@ -18,8 +18,7 @@
 <section id="dashboard">
 <div class="cards">
 <div class="card metric"><small>Total temuan</small><strong id="mTotal">0</strong></div>
-<div class="card metric"><small>Belum selesai</small><strong id="mOpen">0</strong></div>
-<div class="card metric"><small>Selesai</small><strong id="mDone">0</strong></div>
+
 <div class="card metric"><small>Patrol hari ini</small><strong id="mToday">0</strong></div>
 </div>
 <h2 class="section-title">Temuan terbaru</h2><div id="recent"></div>
@@ -51,7 +50,7 @@
 </form></div></section>
 <section id="records" class="hidden">
 <div class="row"><h2 class="section-title" style="margin-top:2px">Data Temuan</h2><span class="pill" id="recordCount">0 data</span></div>
-<div class="toolbar no-print"><input id="search" aria-label="Cari temuan" placeholder="Cari nama, kebun, divisi..." style="min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px"><select id="filterStatus" aria-label="Filter status" style="border:1px solid var(--line);border-radius:10px;padding:10px"><option value="">Semua status</option><option>Belum Selesai</option><option>Dalam Proses</option><option>Selesai</option></select></div>
+<div class="toolbar no-print"><input id="search" aria-label="Cari temuan" placeholder="Cari nama, kebun, divisi..." style="min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px"></div>
 <div class="toolbar no-print" style="margin:10px 0"><button class="btn secondary" id="exportCsv">Ekspor Excel (CSV)</button><button class="btn secondary" id="printReport">Cetak / Simpan PDF</button><button class="btn secondary" id="backup">Cadangkan Data</button><button class="btn secondary" id="restoreBtn">Pulihkan Data</button><input type="file" id="restoreFile" accept="application/json" class="hidden"></div>
 <div id="list" style="margin-top:12px"></div>
 </section>
@@ -78,11 +77,11 @@ function newForm(){ $('findingForm').reset();$('editId').value='';$('formTitle')
 $('resetForm').onclick=()=>{newForm();showTab('dashboard')};
 function val(id){return $(id).value.trim()}
 $('findingForm').onsubmit=async e=>{e.preventDefault();const id=$('editId').value||crypto.randomUUID();const old=(await all()).find(x=>x.id===id);const data={id,created:old?.created||new Date().toISOString(),updated:new Date().toISOString(),patroller:val('patroller'),date:val('date'),time:val('time'),estate:val('estate'),division:val('division'),worker:val('worker'),jobType:val('jobType'),mandor:val('mandor'),type:val('type'),usedPpe:val('usedPpe'),missingPpe:val('missingPpe'),photos:selectedPhotos,description:val('description'),recommendation:val('recommendation')};await put(data);alert('Temuan berhasil disimpan di perangkat.');newForm();showTab('records')};
-async function renderDash(){const a=await all(),t=today();$('mTotal').textContent=a.length;$('mOpen').textContent='—';$('mDone').textContent='—';$('mToday').textContent=a.filter(x=>x.date===t).length;const recent=a.slice(0,4);$('recent').innerHTML=recent.length?recent.map(summary).join(''):'<div class="panel empty">Belum ada temuan. Mulai dengan tombol <b>Temuan Baru</b>.</div>'}
+async function renderDash(){const a=await all(),t=today();$('mTotal').textContent=a.length;$('mToday').textContent=a.filter(x=>x.date===t).length;const recent=a.slice(0,4);$('recent').innerHTML=recent.length?recent.map(summary).join(''):'<div class="panel empty">Belum ada temuan. Mulai dengan tombol <b>Temuan Baru</b>.</div>'}
 function summary(x){return '<article class="panel item"><div class="row"><span class="pill">'+esc(x.type)+'</span><span class="small muted">'+esc(x.date)+' · '+esc(x.time)+'</span></div><h3 style="margin-top:8px">'+esc(x.estate)+' / '+esc(x.division)+'</h3><p><b>Pekerja:</b> '+esc(x.worker||'-')+' · <b>Jenis pekerjaan:</b> '+esc(x.jobType||'-')+'</p><p>'+esc(x.description)+'</p><div class="actions no-print"><button class="btn secondary" onclick="editItem(\''+x.id+'\')">Lihat / Edit</button></div></article>'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function renderList(){let a=await all();const q=$('search').value.toLowerCase(),f=$('filterStatus').value;a=a.filter(x=>(!f||x.status===f)&&(!q||[x.patroller,x.worker,x.estate,x.division,x.mandor,x.type,x.description].join(' ').toLowerCase().includes(q)));$('recordCount').textContent=a.length+' data';$('list').innerHTML=a.length?a.map(x=>summary(x)+'<div class="actions no-print" style="margin:-4px 0 14px 12px"><button class="btn secondary" onclick="editItem(\''+x.id+'\')">Edit</button><button class="btn danger" onclick="deleteItem(\''+x.id+'\')">Hapus</button></div>').join(''):'<div class="panel empty">Tidak ada data yang cocok.</div>'}
-$('search').oninput=renderList;$('filterStatus').onchange=renderList;
+async function renderList(){let a=await all();const q=$('search').value.toLowerCase();a=a.filter(x=>(!q||[x.patroller,x.worker,x.jobType,x.estate,x.division,x.mandor,x.type,x.description].join(' ').toLowerCase().includes(q)));$('recordCount').textContent=a.length+' data';$('list').innerHTML=a.length?a.map(x=>summary(x)+'<div class="actions no-print" style="margin:-4px 0 14px 12px"><button class="btn secondary" onclick="editItem(\''+x.id+'\')">Edit</button><button class="btn danger" onclick="deleteItem(\''+x.id+'\')">Hapus</button></div>').join(''):'<div class="panel empty">Tidak ada data yang cocok.</div>'}
+$('search').oninput=renderList;
 window.editItem=async id=>{const x=(await all()).find(v=>v.id===id);if(!x)return;showTab('form');$('formTitle').textContent='Edit Temuan';$('editId').value=x.id;['patroller','date','time','estate','division','worker','jobType','mandor','type','usedPpe','missingPpe','description','recommendation'].forEach(k=>$(k).value=x[k]||'');selectedPhotos=x.photos||[];renderPhotos(selectedPhotos,'photoPreview')};
 window.deleteItem=async id=>{if(confirm('Hapus temuan ini dari perangkat?')){await remove(id);renderList();renderDash()}};
 function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
