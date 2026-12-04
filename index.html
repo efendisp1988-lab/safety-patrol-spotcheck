@@ -14,7 +14,7 @@
 <body>
 <header class="top"><div class="brand"><div class="mark">✓</div><div><h1>SAFETY PATROL<br>SPOTCHECK</h1><p>OBSERVE · DOCUMENT · CORRECT · IMPROVE</p></div></div><div class="sub">Pencatatan observasi keselamatan kerja di lapangan</div></header>
 <main class="wrap"><section id="printReportContent" class="print-only"></section>
-<nav class="nav no-print"><button type="button" class="active" data-tab="dashboard">Dashboard</button><button type="button" data-tab="form">+ Temuan Baru</button><button type="button" data-tab="records">Data Temuan</button><button type="button" data-tab="profile">Profil</button></nav>
+<nav class="nav no-print"><button type="button" class="active" data-tab="dashboard" onclick="return openAppTab(&quot;dashboard&quot;)">Dashboard</button><button type="button" data-tab="form" onclick="return openAppTab(&quot;form&quot;)">+ Temuan Baru</button><button type="button" data-tab="records" onclick="return openAppTab(&quot;records&quot;)">Data Temuan</button><button type="button" data-tab="profile" onclick="return openAppTab(&quot;profile&quot;)">Profil</button></nav>
 <section id="dashboard">
 <div class="cards">
 <div class="card metric"><small>Total temuan</small><strong id="mTotal">0</strong></div>
@@ -58,8 +58,8 @@ function remove(id){return new Promise((res,rej)=>{const r=db.transaction(STORE,
 
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function nowTime(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
-function showTab(name){const target=$(name);if(!target){console.error('Tab tidak ditemukan:',name);return}document.querySelectorAll('main section').forEach(sec=>sec.classList.add('hidden'));target.classList.remove('hidden');document.querySelectorAll('.nav button').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===name));if(name==='dashboard')renderDash();if(name==='records')renderList();if(name==='profile')renderProfile()}
-document.querySelector('.nav').addEventListener('click',e=>{const btn=e.target.closest('button[data-tab]');if(!btn)return;e.preventDefault();const tab=btn.dataset.tab;if(tab==='form')newForm();showTab(tab)});
+function showTab(name){const target=$(name);if(!target){console.error('Tab tidak ditemukan:',name);return false}document.querySelectorAll('main section').forEach(sec=>sec.classList.add('hidden'));target.classList.remove('hidden');document.querySelectorAll('.nav button').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===name));if(name==='dashboard')renderDash();if(name==='records')renderList();if(name==='profile')renderProfile();return false}
+window.openAppTab=function(name){try{if(name==='form')newForm();return showTab(name)}catch(err){alert('Menu belum dapat dibuka: '+err.message);console.error(err);return false}};
 function loadProfile(){try{companyProfile=JSON.parse(localStorage.getItem('safetyPatrolCompanyProfile')||'{"name":"","logo":""}')||{name:'',logo:''}}catch(e){companyProfile={name:'',logo:''}}}
 function renderProfile(){$('companyName').value=companyProfile.name||'';renderPhotos(companyProfile.logo?[companyProfile.logo]:[],'companyLogoPreview')}
 $('companyLogo').onchange=async()=>{const f=$('companyLogo').files[0];if(!f)return;companyProfile.logo=await fileData(f);renderProfile();$('companyLogo').value=''}
