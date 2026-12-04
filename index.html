@@ -374,14 +374,26 @@ button,input,select,textarea{font-family:Arial,Helvetica,sans-serif!important}
 }
 
 
-/* PRINT-ONLY FIX: allow report container to flow instead of pushing all content to page 2 */
+/* PRINT FIX: use paginating columns instead of an unfragmentable CSS grid */
 @media print{
   .print-record{
+    display:block!important;
+    column-count:2!important;
+    column-gap:12px!important;
+    column-fill:auto!important;
     break-inside:auto!important;
     page-break-inside:auto!important;
   }
+  .print-record>h2,
+  .print-record>.print-subtitle,
+  .print-record>.print-thanks{
+    column-span:all!important;
+  }
   .print-job{
-    break-inside:avoid-page!important;
+    display:inline-block!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    break-inside:avoid-column!important;
     page-break-inside:avoid!important;
   }
 }
