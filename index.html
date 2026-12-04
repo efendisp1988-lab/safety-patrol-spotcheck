@@ -374,28 +374,12 @@ button,input,select,textarea{font-family:Arial,Helvetica,sans-serif!important}
 }
 
 
-/* PRINT FIX: use paginating columns instead of an unfragmentable CSS grid */
+/* PRINT FIX 2: keep report footer with activity content */
 @media print{
-  .print-record{
-    display:block!important;
-    column-count:2!important;
-    column-gap:12px!important;
-    column-fill:auto!important;
-    break-inside:auto!important;
-    page-break-inside:auto!important;
-  }
-  .print-record>h2,
-  .print-record>.print-subtitle,
-  .print-record>.print-thanks{
-    column-span:all!important;
-  }
-  .print-job{
-    display:inline-block!important;
-    width:100%!important;
-    box-sizing:border-box!important;
-    break-inside:avoid-column!important;
-    page-break-inside:avoid!important;
-  }
+  .print-record{display:block!important;column-count:initial!important;column-gap:normal!important;column-fill:initial!important;break-inside:auto!important;page-break-inside:auto!important;overflow:visible!important}
+  .print-record>h2,.print-record>.print-subtitle{display:block!important;width:100%!important}
+  .print-job{display:inline-block!important;vertical-align:top!important;width:49%!important;box-sizing:border-box!important;break-inside:avoid-page!important;page-break-inside:avoid!important}
+  .print-thanks{display:block!important;clear:both!important;break-inside:avoid!important;page-break-inside:avoid!important;margin-top:10px!important}
 }
 </style></head>
 <body>
